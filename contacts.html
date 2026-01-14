@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты – Asdmax ОФД</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    
+    <header>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Логотип Asdmax ОФД">
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="about.html">О компании</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="contacts.html" class="header-btn">Оставить заявку</a> 
+            </nav>
+            <div class="burger-menu">&#9776;</div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <h1 class="section-title" style="margin-bottom: 40px;">Контактная информация</h1>
+                
+                <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+                    
+                    <div style="flex: 1 1 40%;">
+                        
+                        <div class="contact-info-card" style="border-top: 5px solid var(--color-primary-dark);">
+                            <h3 style="margin-bottom: 15px;">Связь с нами</h3>
+                            <p style="font-weight: bold; margin-bottom: 5px; color: var(--color-primary);">Техническая поддержка</p>
+                            <p style="margin-bottom: 15px;">8 (499) 346-66-42 | support@asdmax.ru</p>
+                            
+                            <p style="font-weight: bold; margin-bottom: 5px; color: var(--color-primary);">Отдел продаж</p>
+                            <p>8 (495) 223-10-51 | zakaz@asdmax.ru</p>
+                        </div>
+                        
+                        <div style="background-color: var(--color-light-blue); padding: 30px; border-radius: var(--border-radius-large); margin-top: 30px; box-shadow: var(--box-shadow-subtle);">
+                            <h3 style="color: var(--color-primary-dark); margin-bottom: 20px;">Параметры подключения кассы</h3>
+                            <p><strong>ИНН:</strong> 9715260691</p>
+                            <p><strong>Имя:</strong> ООО «Эвотор ОФД»</p>
+                            <br>
+                            <p style="font-weight: bold;">Данные для регистрации ККТ:</p>
+                            <p>URL: ofdp.platformaofd.ru, IP: 185.170.204.91, Порт: 21101</p>
+                            <br>
+                            <p style="font-weight: bold;">Данные для работы с ИСМ (ФФД 1.2):</p>
+                            <p>URL: ofdp.platformaofd.ru, IP: 185.170.204.91, Порт: 21102</p>
+                        </div>
+
+                    </div>
+
+                    <div style="flex: 1 1 50%;">
+                        <div class="form-card" style="margin: 0;">
+                            <h3 style="text-align: center; color: var(--color-primary-dark); margin-bottom: 25px;">Форма обратной связи</h3>
+                            <form action="submit_form.php" method="POST">
+                                <input type="text" name="name" placeholder="Ваше имя" required>
+                                <input type="email" name="email" placeholder="Ваш e-mail" required>
+                                <input type="tel" name="phone" placeholder="Телефон" required>
+                                <input type="text" name="inn" placeholder="ИНН" required>
+                                
+                                <div class="checkbox-agreement">
+                                    <input type="checkbox" id="agreement_contacts" name="agreement" required>
+                                    <label for="agreement_contacts">Я ознакомлен и согласен с условиями сбора и обработки <a href="privacy.html" target="_blank">персональных данных</a></label>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 30px;">Отправить заявку</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <p>Asdmax ОФД © 2025 | Разработано Asdmax</p>
+            </div>
+            <div>
+                <p>
+                    <a href="privacy.html">Политика конфиденциальности</a>
+                    | <a href="tel:84952231051">8 (495) 223-10-51</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/script.js"></script>
+</body>
+</html>

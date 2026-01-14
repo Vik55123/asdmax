@@ -1,0 +1,336 @@
+/* Переменные для современного синего дизайна */
+:root {
+    --color-primary-dark: #004d99; 
+    --color-primary: #007bff; 
+    --color-light-blue: #e8f3ff; 
+    --color-text: #333;
+    --color-white: #ffffff;
+    --color-background: #f8f9fa; 
+    --border-radius-large: 12px; 
+    --box-shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* Общие стили и типографика */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+/* --- Шапка (Header) --- */
+header {
+    background-color: var(--color-white);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px; /* Увеличенный размер логотипа */
+    transition: height 0.2s;
+}
+
+nav a {
+    margin-left: 25px;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--color-primary);
+}
+
+/* Кнопка "Оставить заявку" в шапке */
+.header-btn {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 8px 18px;
+    border-radius: var(--border-radius-large);
+    font-weight: bold;
+    margin-left: 30px;
+    transition: background-color 0.2s;
+}
+
+.header-btn:hover {
+    background-color: var(--color-primary-dark);
+}
+
+/* Бургер-меню */
+.burger-menu {
+    display: none;
+    cursor: pointer;
+    font-size: 30px;
+    color: var(--color-primary-dark);
+}
+
+/* --- Кнопки (Общие стили) --- */
+.btn-primary, .btn-outline {
+    padding: 14px 28px;
+    border-radius: var(--border-radius-large);
+    display: inline-block;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid transparent; 
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary-dark);
+}
+
+/* --- Секции и Карточки --- */
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 36px;
+    color: var(--color-primary-dark);
+}
+
+/* Сетка для преимуществ (Hero) и Тарифов (Общая, 8 шт.) */
+.features-grid, .tariffs-grid {
+    display: grid;
+    /* Разрешаем браузеру вставлять столько столбцов, сколько поместится */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 30px;
+}
+
+.feature-card, .tariff-card, .contact-info-card {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--box-shadow-subtle);
+    border-top: 5px solid var(--color-primary); 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.tariff-card .price {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin: 10px 0 15px;
+}
+
+/* !!! ИСПРАВЛЕНИЕ: Специальный стиль для 3-колоночной центрированной сетки (Маркировка) !!! */
+.tariffs-grid-3-col {
+    /* Ограничиваем ширину сетки, чтобы вместилось ровно 3 столбца с gap 30px */
+    max-width: 960px; /* (280px * 3 карточки) + (30px * 2 промежутка) = 900px + 60px = 960px */
+    margin: 0 auto; /* Центрируем саму сетку относительно родительского контейнера */
+    
+    /* Принудительно устанавливаем 3 столбца одинаковой ширины */
+    grid-template-columns: repeat(3, 1fr); 
+    
+    /* Важно: Убираем auto-fit, чтобы не было 4-х колонок */
+}
+
+/* --- Формы --- */
+.form-card {
+    background-color: var(--color-white);
+    padding: 40px;
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    max-width: 600px;
+    margin: 40px auto;
+    border: 1px solid #ddd;
+}
+
+.form-card input[type="text"],
+.form-card input[type="email"],
+.form-card input[type="tel"] {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px; 
+    transition: border-color 0.2s;
+}
+
+.form-card input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.checkbox-agreement {
+    margin-top: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* --- Футер --- */
+footer {
+    background-color: var(--color-primary-dark);
+    color: white;
+    padding: 30px 0;
+    font-size: 14px;
+}
+
+footer a {
+    color: var(--color-light-blue);
+    text-decoration: none;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Адаптивность Hero (Секция 1) --- */
+.hero-content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text-block {
+    flex: 1 1 50%;
+    max-width: 550px; 
+}
+
+.hero-image-block {
+    flex: 1 1 50%;
+    text-align: center;
+}
+
+.hero-image-block img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--box-shadow-subtle);
+}
+
+/* --- Адаптивность (Медиазапросы) --- */
+@media (max-width: 992px) {
+    /* Адаптивность Hero */
+    .hero-content-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text-block {
+        max-width: 100%;
+    }
+    .features-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    
+    /* Адаптивность 3-колоночной сетки */
+    .tariffs-grid-3-col {
+        max-width: 100%;
+        margin: 0;
+        /* На экранах меньше 992px переключаемся на 2 столбца, если экран узкий */
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    }
+}
+
+@media (max-width: 768px) {
+    /* Мобильное меню */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 80px; 
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        padding: 20px 0;
+        box-shadow: 0 8px 10px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+    }
+    .nav-links a {
+        margin: 10px 20px;
+        text-align: center;
+    }
+    .burger-menu {
+        display: block;
+    }
+    .logo img {
+        height: 45px; /* Уменьшаем на мобильных устройствах */
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    /* Для аналитики и контактов - переключаем на вертикальный стек */
+    .section > .container > div[style*="display: flex"] {
+        flex-direction: column;
+        gap: 20px !important;
+    }
+    .section > .container > div[style*="flex-direction: row-reverse"] {
+        flex-direction: column !important;
+    }
+}
+
+/* JS-класс для открытия мобильного меню */
+.nav-links.active {
+    display: flex;
+}
